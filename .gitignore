@@ -1,0 +1,26 @@
+# Maven build output
+target/
+.m2-local/
+
+# IDE metadata
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local AI runtimes and downloaded models
+tools/whisper/
+*.bin
+
+# Runtime logs
+logs/
+*.log

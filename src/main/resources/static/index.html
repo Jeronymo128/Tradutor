@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tradução contextual e legendas ao vivo, processadas localmente.">
+  <title>Entrelinhas — Tradutor local</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Entrelinhas, início">
+      <span class="brand-mark" aria-hidden="true">文</span>
+      <span><strong>Entrelinhas</strong><small>tradutor contextual local</small></span>
+    </a>
+    <div class="system-pill" id="systemPill" data-state="loading">
+      <span class="status-dot"></span><span id="systemLabel">Verificando sistema…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">COREANO → PORTUGUÊS, COM CONTEXTO</p>
+        <h1>Traduza o sentido.<br><em>Não apenas as palavras.</em></h1>
+      </div>
+      <p class="hero-copy">Honoríficos, tom e relações importam. Tudo é processado no seu computador, sem assinatura e sem enviar seu conteúdo para terceiros.</p>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Modos do tradutor">
+      <button class="mode-tab active" data-panel="textPanel" aria-selected="true"><span>⌨</span> Traduzir texto</button>
+      <button class="mode-tab" data-panel="livePanel" aria-selected="false"><span>◉</span> Legenda ao vivo <b>LOCAL</b></button>
+    </nav>
+
+    <section id="textPanel" class="workspace panel active">
+      <div class="translator-grid">
+        <article class="editor-card source-card">
+          <div class="card-toolbar">
+            <label for="sourceLanguage">Idioma original</label>
+            <select id="sourceLanguage" aria-label="Idioma original"></select>
+          </div>
+          <textarea id="sourceText" maxlength="20000" autofocus placeholder="Cole ou digite o texto que deseja traduzir…">여기에 번역할 문장을 입력하세요.</textarea>
+          <div class="editor-footer"><span id="characterCount">0 / 20.000</span><span>Ctrl + Enter para traduzir</span></div>
+        </article>
+
+        <button class="swap-button" id="swapLanguages" type="button" title="Inverter idiomas" aria-label="Inverter idiomas">⇄</button>
+
+        <article class="editor-card result-card">
+          <div class="card-toolbar">
+            <label for="targetLanguage">Tradução</label>
+            <select id="targetLanguage" aria-label="Idioma da tradução"></select>
+          </div>
+          <div id="translatedText" class="result-text" tabindex="0"><span class="placeholder">A tradução aparecerá aqui.</span></div>
+          <div class="editor-footer result-actions">
+            <span id="translationMeta">Modelo local</span>
+            <button id="copyTranslation" type="button">Copiar tradução</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="support-grid">
+        <label class="field-card">
+          <span>Contexto da cena <small>ajuda a resolver ambiguidades</small></span>
+          <textarea id="contextText" rows="3" maxlength="4000" placeholder="Ex.: drama contemporâneo; conversa formal entre chefe e funcionária."></textarea>
+        </label>
+        <label class="field-card">
+          <span>Glossário <small>um termo por linha: original=tradução</small></span>
+          <textarea id="glossaryText" rows="3" placeholder="오빠=oppa&#10;선생님=professor(a)"></textarea>
+        </label>
+      </div>
+
+      <div class="primary-action-row">
+        <p id="textStatus" role="status">Pronto para traduzir com o modelo local.</p>
+        <button class="primary-button" id="translateButton" type="button"><span>Traduzir agora</span><i>→</i></button>
+      </div>
+    </section>
+
+    <section id="livePanel" class="workspace panel" hidden>
+      <div class="live-layout">
+        <aside class="live-control-card">
+          <p class="section-kicker">CAPTURA LOCAL</p>
+          <h2>Legenda ao vivo</h2>
+          <p>Compartilhe a aba, janela ou tela onde o vídeo está tocando e marque a opção de compartilhar áudio.</p>
+
+          <div class="live-language-row">
+            <label>De<select id="liveSourceLanguage"></select></label>
+            <span>→</span>
+            <label>Para<select id="liveTargetLanguage"></select></label>
+          </div>
+
+          <div class="readiness-list">
+            <div><span id="ollamaCheck" class="check">·</span><p><strong>Tradutor local</strong><small id="ollamaDetail">Verificando Ollama…</small></p></div>
+            <div><span id="whisperCheck" class="check">·</span><p><strong>Reconhecimento de voz</strong><small id="whisperDetail">Verificando whisper.cpp…</small></p></div>
+            <div><span class="check ok">✓</span><p><strong>Privacidade</strong><small>Áudio processado somente neste PC</small></p></div>
+          </div>
+
+          <button class="capture-button" id="startCapture" type="button"><span class="record-dot"></span> Compartilhar áudio</button>
+          <button class="stop-button" id="stopCapture" type="button" hidden>Parar captura</button>
+          <p class="capture-hint">Escolha uma fonte com áudio. O navegador pedirá permissão em cada sessão.</p>
+        </aside>
+
+        <section class="caption-stage" aria-live="polite">
+          <div class="stage-topline"><span id="liveIndicator"><i></i> Aguardando</span><button id="clearHistory" type="button">Limpar histórico</button></div>
+          <div class="current-caption" id="currentCaption">
+            <p class="original-line" id="liveOriginal">A fala original aparecerá aqui.</p>
+            <p class="translated-line" id="liveTranslation">E a tradução surgirá logo abaixo.</p>
+          </div>
+          <div class="caption-history" id="captionHistory"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Entrelinhas funciona localmente</span><span>O áudio não é gravado nem enviado</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
